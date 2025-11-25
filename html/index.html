@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الحصول على الرخصة - مدرسة حنان لتعليم السواقة</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- أيقونات Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- خط عربي -->
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <!-- AOS Animation CSS -->
+    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+    <link rel="icon" type="image/png" href="../img/Logo.png">
+
+    <style>
+        body {
+            background-color: #f4f4f4;
+            font-family: "Tajawal", sans-serif;
+        }
+
+        /* === Navbar === */
+        .navbar {
+            background-color: #fff;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        .navbar-brand img {
+            height: 60px;
+        }
+
+        .nav-link {
+            color: #333 !important;
+            font-weight: 500;
+        }
+
+        .nav-link:hover {
+            color: #3663e0 !important;
+        }
+
+        /* === العنوان الرئيسي === */
+        h1 {
+            font-weight: 700;
+            color: #444;
+        }
+
+        .text-green {
+            color: #3663e0;
+        }
+
+        /* ==== بطاقات الانقلاب ==== */
+        .flip-card {
+            background-color: transparent;
+            width: 100%;
+            height: 280px;
+            perspective: 1000px;
+        }
+
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.9s cubic-bezier(0.4, 0.2, 0.2, 1);
+            transform-style: preserve-3d;
+            border-radius: 15px;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        /* التأثير عند التمرير */
+        .flip-card:hover .flip-card-inner {
+            transform: rotateY(180deg) scale(1.05);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .flip-card-front,
+        .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 15px;
+            background: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            padding: 1.5rem;
+        }
+
+        .flip-card-front i {
+            font-size: 3rem;
+            color: #3663e0;
+            margin-bottom: 1rem;
+            transition: transform 0.3s;
+        }
+
+        .flip-card:hover .flip-card-front i {
+            transform: scale(1.2);
+        }
+
+        .flip-card-back {
+            transform: rotateY(180deg);
+            background-color: #83a5e4;
+            color: #fff;
+        }
+
+        .flip-card-back p {
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* === Footer === */
+        footer {
+            background-color: #fff;
+            /* خلفية فاتحة */
+            color: #222;
+            /* نص غامق */
+            padding: 2rem 0;
+            box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.05);
+            /* ظل خفيف للأعلى */
+        }
+
+        footer a {
+            color: #3663e0;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        footer a:hover {
+            color: #3663e0;
+            /* لون أغمق قليلاً عند التمرير */
+            text-decoration: underline;
+        }
+    </style>
+    <!--ستايل بطاقات الطاقم -->
+    <style>
+        /* تأثير البطاقة */
+        .team-card {
+            transition: 0.3s ease;
+        }
+
+        .team-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08) !important;
+        }
+
+        /* الحاوية الخاصة بالصورة */
+        .image-container {
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* الأيقونة تظهر عند المرور */
+        .social-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: 0.4s ease;
+            text-decoration: none;
+            font-size: 2rem;
+        }
+
+        .image-container:hover .social-overlay {
+            opacity: 1;
+        }
+
+        .social-overlay i {
+            background: #4930d8ee;
+            border-radius: 50%;
+            padding: 10px 14px;
+        }
+    </style>
+
+
+    <style>
+        .text-green {
+            color: #3663e0 !important;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            transition: 0.3s ease;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08) !important;
+        }
+    </style>
+    <!-- ✅ CSS الخاص بالسلايدر -->
+    <style>
+        #hero-slider {
+            height: 100vh;
+            min-height: 550px;
+            position: relative;
+            direction: rtl;
+        }
+
+        .slide-bg {
+            position: absolute;
+            inset: 0;
+            background-size: cover;
+            background-position: center;
+            transform: scale(1);
+            transition: transform 5s ease-in-out;
+        }
+
+        .carousel-item.active .slide-bg {
+            transform: scale(1.1);
+            /* تأثير الزوم */
+        }
+
+        .carousel-caption {
+            z-index: 10;
+        }
+
+        .carousel-caption h1,
+        .carousel-caption p {
+            text-shadow: 0 3px 15px rgba(0, 0, 0, 0.6);
+        }
+
+        .carousel-caption a.btn {
+            font-weight: 600;
+        }
+
+        /* السلايدر */
+        #hero-slider {
+            height: 100vh;
+            min-height: 550px;
+            position: relative;
+            direction: rtl;
+        }
+
+        .carousel-item {
+            height: 100vh;
+            position: relative;
+        }
+
+        .slide-bg {
+            position: absolute;
+            inset: 0;
+            background-size: cover;
+            background-position: center;
+            z-index: 1;
+            transform: scale(1);
+            transition: transform 5s ease-in-out;
+        }
+
+        /* تأثير الزوم */
+        .carousel-item.active .slide-bg {
+            transform: scale(1.1);
+        }
+
+        /* الطبقة الداكنة */
+        .slide-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.55);
+            z-index: 2;
+        }
+
+        /* النص بالمنتصف تمامًا */
+        .carousel-caption {
+            position: absolute !important;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -500%);
+            bottom: auto !important;
+            text-align: center;
+            z-index: 3;
+            width: 100%;
+            max-width: 800px;
+        }
+
+        .carousel-caption h1,
+        .carousel-caption p {
+            color: #fff;
+            text-shadow: 0 3px 15px rgba(0, 0, 0, 0.6);
+        }
+
+        .carousel-caption a.btn {
+            font-weight: 600;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ✅ Navbar -->
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
+                <img src="../img/Logo.png" alt="شعار المدرسة">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="index.html">الرئيسية</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="theoryTestQuestions.html">أسئلة التؤوريا</a>
+                    </li>
+
+                    <!-- Dropdown 1 -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="lawsDropdown" role="button"
+                            data-bs-toggle="dropdown" aria-expanded="false">
+                            قوانين السير
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="lawsDropdown">
+                            <li><a class="dropdown-item" href="#">المرافق</a></li>
+                            <li><a class="dropdown-item" href="#">اختيارات أخرى</a></li>
+                        </ul>
+                    </li>
+
+                    <!-- Dropdown 2 -->
+                    <li class="nav-item">
+                        <a class="nav-link" href="approvedPlaces.html">أماكن معتمدة
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href=".html">فعاليات عائلة حنان</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="">مشاريع صغيرة</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">الاتصال بنا</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="login.html" style="border: 2px solid #3663e0; border-radius: 5px;">
+                            تسجيل الدخول
+                        </a>
+                    </li>
+                    <li class="nav-item mx-3" >
+                        <a class="nav-link" href="registration.html" style="border: 2px solid #3663e0; border-radius: 5px;">
+                                                  إنشاء حساب  </a>
+                    </li>
+                </ul>
+
+                <!-- 🟦 ضيف هذا فقط مرة وحدة قبل نهاية الـ body -->
+                <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ✅ السلايدر -->
+    <section id="hero-slider" class="position-relative overflow-hidden">
+        <div id="heroCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="5000">
+            <div class="carousel-inner">
+
+                <!-- شريحة 1 -->
+                <div class="carousel-item active">
+                    <div class="slide-bg"
+                        style="background-image: url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1600&q=80');">
+                    </div>
+                    <div class="slide-overlay"></div>
+                    <div class="carousel-caption animate__animated animate__fadeInRight"
+                        style="margin-right:150px;margin-bottom:150px;">
+                        <h1 class="display-5 fw-bold">مدرسة حنان لتعليم السواقة - نابلس</h1>
+                        <p class="lead mb-4">كفاءتك جزء من نجاحك</p>
+                        <a href="theoryTestQuestions.html" class="btn btn-danger rounded-pill px-4 py-2">أسئلة
+                            التؤوريا</a>
+                    </div>
+                </div>
+
+                <!-- شريحة 2 -->
+                <div class="carousel-item">
+                    <div class="slide-bg"
+                        style="background-image: url('https://images.unsplash.com/photo-1502877338535-766e1452684a?auto=format&fit=crop&w=1600&q=80');">
+                    </div>
+                    <div class="slide-overlay"></div>
+                    <div class="carousel-caption animate__animated animate__fadeInRight"
+                        style="margin-right:150px;margin-bottom:150px;">
+                        <h1 class="display-5 fw-bold">تدريب عملي واحترافي على أحدث السيارات</h1>
+                        <p class="lead mb-4">بأيدي مدربين ذوي خبرة عالية</p>
+                        <a href="contact.html" class="btn btn-success rounded-pill px-4 py-2">تواصل معنا</a>
+                    </div>
+                </div>
+
+                <!-- شريحة 3 -->
+                <div class="carousel-item">
+                    <div class="slide-bg"
+                        style="background-image: url('https://images.unsplash.com/photo-1525609004556-c46c7d6cf023?auto=format&fit=crop&w=1600&q=80');">
+                    </div>
+                    <div class="slide-overlay"></div>
+                    <div class="carousel-caption animate__animated animate__fadeInRight"
+                        style="margin-right:150px;margin-bottom:150px;">
+                        <h1 class="display-5 fw-bold">طاقم المدرسة</h1>
+                        <p class="lead mb-4">خبرة + التزام = نجاحك في الامتحان</p>
+                        <a href="#" class="btn btn-light rounded-pill px-4 py-2">تعرف علينا</a>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- أزرار التنقل -->
+            <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            </button>
+        </div>
+    </section>
+
+    <!-- ✅ عنوان الصفحة -->
+    <section class="py-5 text-center">
+        <div class="container" data-aos="fade-down">
+            <h1>الحصول على <span style="color: #3663e0;">الرخصة</span></h1>
+            <p class="text-muted">مواعيد خدمات الدوائر</p>
+        </div>
+    </section>
+
+    <!-- ✅ بطاقات الخدمات -->
+    <div class="container pb-5">
+        <div class="row g-4 justify-content-center">
+            <!-- البطاقة الثالثة -->
+            <div class="col-md-3" data-aos="fade-up" data-aos-delay="300">
+                <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <!-- <i class="bi bi-stethoscope text-green" style="font-size: 3rem;"></i> -->
+                            <h5>الفحص الطبي</h5>
+                        </div>
+                        <div class="flip-card-back">
+                            <h5>الفحص الطبي</h5>
+                            <p>إجراء الفحص الطبي المطلوب للتأكد من الأهلية الصحية للحصول على رخصة القيادة.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- البطاقة الثانية -->
+            <div class="col-md-3" data-aos="fade-up" data-aos-delay="200">
+                <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <i class="bi bi-display"></i>
+                            <h5>الفحص النظري (التؤوريا)</h5>
+                        </div>
+                        <div class="flip-card-back">
+                            <h5>الفحص النظري</h5>
+                            <p>اختبر معرفتك بقواعد السير والمرور قبل التقدم للفحص العملي واحصل على نتيجتك فوراً.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- البطاقة الأولى -->
+            <div class="col-md-3" data-aos="fade-up" data-aos-delay="100">
+                <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <i class="bi bi-car-front-fill"></i>
+                            <h5>الفحص العملي (التست)</h5>
+                        </div>
+                        <div class="flip-card-back">
+                            <h5>الفحص العملي</h5>
+                            <p>بعد النجاح بالامتحان العملي يمكنك الحصول على الرخصة من دائرة السير خلال مواعيد الدوام
+                                الرسمية.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+
+
+            <!-- البطاقة الثالثة -->
+            <div class="col-md-3" data-aos="fade-up" data-aos-delay="300">
+                <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <i class="bi bi-credit-card text-green fs-1"></i>
+
+                            <!-- <i class="bi bi-stethoscope"></i> -->
+                            <h5>الحصول على الرخصة</h5>
+                        </div>
+                        <div class="flip-card-back">
+                            <h5>الحصول على الرخصة / دائرة السير</h5>
+                            <p>عد النجاح بالامتحان العملي (التست) يمكنك الحصول على رخصة السياقة من سلطة الترخيص (دائرة
+                                السير) في أي يوم من الأحد إلى الخميس من الساعة 08:00 صباحاً إلى 01:00 مساءً مع ضرورة
+                                احضار بطاقة الهوية الشخصية والذهاب شخصياً لاستلام الرخصة.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 🧑‍🏫 قسم طاقم المدرسة -->
+        <section class="team-section py-5" style="background-color:#f7f7f7; color:#333;">
+            <div class="container" data-aos="fade-up">
+
+                <div class="text-center mb-5">
+                    <h2 class="fw-bold">
+                        طاقم <span style="color:#3663e0;">المدرسة</span>
+                    </h2>
+                    <p class="text-muted">تعرّف علينا أكثر</p>
+                    <div class="mx-auto" style="width:80px; height:2px; background:#3663e0;"></div>
+                    <i class="bi bi-people mt-3" style="font-size:1.5rem; color:#999;"></i>
+                </div>
+
+                <div class="row g-4">
+
+                    <!-- بطاقة 1 -->
+                    <!-- بطاقة 1 -->
+                    <div class="col-md-6 col-lg-3">
+                        <div class="card border-0 shadow-sm h-100 rounded-4 overflow-hidden team-card">
+                            <div class="image-container position-relative">
+                                <img src="../img/download.jpeg" class="card-img-top rounded-top-4" alt="واجهة المدرسة">
+
+                                <!-- أيقونة الفيسبوك تظهر عند تمرير الماوس -->
+                                <a href="https://www.facebook.com/aliman.drivingschool" target="_blank"
+                                    class="social-overlay d-flex align-items-center justify-content-center">
+                                    <i class="bi bi-facebook fs-2 text-white"></i>
+                                </a>
+                            </div>
+
+                            <div class="card-body text-center">
+                                <h5 class="fw-bold text-dark">صور</h5>
+                                <p class="small text-muted mb-1">سيارات حديثة للتعليم</p>
+                                <p class="small mb-0 text-green fw-semibold">092324035</p>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <!-- بطاقة 2 -->
+                    <div class="col-md-6 col-lg-3">
+                        <div class="card border-0 shadow-sm h-100 rounded-4 overflow-hidden team-card">
+                            <div class="image-container">
+                                <img src="../img/download.jpeg" class="card-img-top rounded-top-4" alt="عكرمة سعيد">
+                                <a href="https://www.facebook.com/USERNAME1" target="_blank" class="social-overlay">
+                                    <i class="bi bi-facebook"></i>
+                                </a>
+                            </div>
+                            <div class="card-body text-center">
+                                <h5 class="fw-bold text-dark">عكرمة سعيد</h5>
+                                <p class="small text-muted mb-1">نوع السيارة-----</p>
+                                <p class="small mb-0 text-green fw-semibold">056-------</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- بطاقة 3 -->
+                    <div class="col-md-6 col-lg-3">
+                        <div class="card border-0 shadow-sm h-100 rounded-4 overflow-hidden team-card">
+                            <div class="image-container">
+                                <img src="../img/download.jpeg" class="card-img-top rounded-top-4" alt="كرم سعيد">
+                                <a href="https://www.facebook.com/USERNAME2" target="_blank" class="social-overlay">
+                                    <i class="bi bi-facebook"></i>
+                                </a>
+                            </div>
+                            <div class="card-body text-center">
+                                <h5 class="fw-bold text-dark">كرم سعيد</h5>
+                                <p class="small text-muted mb-1">نوع السيارة-----</p>
+                                <p class="small mb-0 text-green fw-semibold">059*******</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- بطاقة 4 -->
+                    <div class="col-md-6 col-lg-3">
+                        <div class="card border-0 shadow-sm h-100 rounded-4 overflow-hidden team-card">
+                            <div class="image-container">
+                                <img src="../img/download.jpeg" class="card-img-top rounded-top-4"
+                                    alt="عبد الكريم سعيد">
+                                <a href="https://www.facebook.com/USERNAME3" target="_blank" class="social-overlay">
+                                    <i class="bi bi-facebook"></i>
+                                </a>
+                            </div>
+                            <div class="card-body text-center">
+                                <h5 class="fw-bold text-dark">عبد الكريم سعيد "أبو كرم"</h5>
+                                <p class="small text-muted mb-1">نوع السيارة------</p>
+                                <p class="small mb-0 text-green fw-semibold">059*******</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+
+
+
+        <!-- ✅ Footer -->
+        <footer class="text-center">
+            <div class="container">
+                <p>© 2025 مدرسة حنان لتعليم السواقة. جميع الحقوق محفوظة.</p>
+                <p>
+                    <a href="#">سياسة الخصوصية</a> |
+                    <a href="#">الشروط والأحكام</a>
+                </p>
+            </div>
+        </footer>
+
+        <!-- Bootstrap JS -->
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+        <!-- AOS JS -->
+        <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+        <script>
+            AOS.init({
+                duration: 1000,
+                once: true,
+                easing: 'ease-in-out'
+            });
+        </script>
+        <!-- ✅ مكتبات إضافية -->
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+        <link href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" rel="stylesheet">
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+        <!-- <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script> -->
+
+        <script>
+            // إعادة تشغيل الأنيميشن عند الانتقال
+            const carousel = document.getElementById('heroCarousel');
+            carousel.addEventListener('slide.bs.carousel', function (event) {
+                const captions = event.relatedTarget.querySelectorAll('.carousel-caption');
+                captions.forEach(el => {
+                    el.classList.remove('animate__animated', 'animate__fadeInRight');
+                    void el.offsetWidth; // إعادة التشغيل
+                    el.classList.add('animate__animated', 'animate__fadeInRight');
+                });
+            });
+        </script>
+</body>
+
+</html>

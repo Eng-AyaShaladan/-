@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الحصول على الرخصة - مدرسة حنان لتعليم السواقة</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- أيقونات Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- خط عربي -->
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <!-- AOS Animation CSS -->
+    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+    <link rel="icon" type="image/png" href="../img/Logo.png">
+    <style>
+        body {
+            background-color: #f4f4f4;
+            font-family: "Tajawal", sans-serif;
+        }
+
+        /* === Navbar === */
+        .navbar {
+            background-color: #fff;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        .navbar-brand img {
+            height: 60px;
+        }
+
+        .nav-link {
+            color: #333 !important;
+            font-weight: 500;
+        }
+
+        .nav-link:hover {
+            color: #3663e0 !important;
+        }
+
+        /* === العنوان الرئيسي === */
+        h1 {
+            font-weight: 700;
+            color: #444;
+        }
+
+        .text-green {
+            color: #3663e0;
+        }
+
+        /* ==== بطاقات الانقلاب ==== */
+        .flip-card {
+            background-color: transparent;
+            width: 100%;
+            height: 280px;
+            perspective: 1000px;
+        }
+
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.9s cubic-bezier(0.4, 0.2, 0.2, 1);
+            transform-style: preserve-3d;
+            border-radius: 15px;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        /* التأثير عند التمرير */
+        .flip-card:hover .flip-card-inner {
+            transform: rotateY(180deg) scale(1.05);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .flip-card-front,
+        .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 15px;
+            background: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            padding: 1.5rem;
+        }
+
+        .flip-card-front i {
+            font-size: 3rem;
+            color: #3663e0;
+            margin-bottom: 1rem;
+            transition: transform 0.3s;
+        }
+
+        .flip-card:hover .flip-card-front i {
+            transform: scale(1.2);
+        }
+
+        .flip-card-back {
+            transform: rotateY(180deg);
+            background-color: #3663e0;
+            color: #fff;
+        }
+
+        .flip-card-back p {
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* === Footer === */
+        footer {
+            background-color: #fff;
+            /* خلفية فاتحة */
+            color: #222;
+            /* نص غامق */
+            padding: 2rem 0;
+            box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.05);
+            /* ظل خفيف للأعلى */
+        }
+
+        footer a {
+            color: #3663e0;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        footer a:hover {
+            color: #3663e0;
+            /* لون أغمق قليلاً عند التمرير */
+            text-decoration: underline;
+        }
+    </style>
+    <!--ستايل بطاقات الطاقم -->
+    <style>
+        .text-green {
+            color: #3663e0 !important;
+        }
+
+        /* تأثير البطاقة */
+        .team-card {
+            transition: 0.3s ease;
+        }
+
+        .team-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08) !important;
+        }
+
+        /* الحاوية الخاصة بالصورة */
+        .image-container {
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* الأيقونة تظهر عند المرور */
+        .social-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: 0.4s ease;
+            text-decoration: none;
+            font-size: 2rem;
+        }
+
+        .image-container:hover .social-overlay {
+            opacity: 1;
+        }
+
+        .social-overlay i {
+            background: #3663e0;
+            border-radius: 50%;
+            padding: 10px 14px;
+        }
+    </style>
+
+
+    <style>
+        .text-green {
+            color: #3663e0 !important;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            transition: 0.3s ease;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08) !important;
+        }
+    </style>
+    <!-- ✅ CSS الخاص بالسلايدر -->
+    <style>
+        #hero-slider {
+            height: 100vh;
+            min-height: 550px;
+            position: relative;
+            direction: rtl;
+        }
+
+        .slide-bg {
+            position: absolute;
+            inset: 0;
+            background-size: cover;
+            background-position: center;
+            transform: scale(1);
+            transition: transform 5s ease-in-out;
+        }
+
+        .carousel-item.active .slide-bg {
+            transform: scale(1.1);
+            /* تأثير الزوم */
+        }
+
+        .carousel-caption {
+            z-index: 10;
+        }
+
+        .carousel-caption h1,
+        .carousel-caption p {
+            text-shadow: 0 3px 15px rgba(0, 0, 0, 0.6);
+        }
+
+        .carousel-caption a.btn {
+            font-weight: 600;
+        }
+
+        /* السلايدر */
+        #hero-slider {
+            height: 100vh;
+            min-height: 550px;
+            position: relative;
+            direction: rtl;
+        }
+
+        .carousel-item {
+            height: 100vh;
+            position: relative;
+        }
+
+        .slide-bg {
+            position: absolute;
+            inset: 0;
+            background-size: cover;
+            background-position: center;
+            z-index: 1;
+            transform: scale(1);
+            transition: transform 5s ease-in-out;
+        }
+
+        /* تأثير الزوم */
+        .carousel-item.active .slide-bg {
+            transform: scale(1.1);
+        }
+
+        /* الطبقة الداكنة */
+        .slide-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.55);
+            z-index: 2;
+        }
+
+        /* النص بالمنتصف تمامًا */
+        .carousel-caption {
+            position: absolute !important;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -500%);
+            bottom: auto !important;
+            text-align: center;
+            z-index: 3;
+            width: 100%;
+            max-width: 800px;
+        }
+
+        .carousel-caption h1,
+        .carousel-caption p {
+            color: #fff;
+            text-shadow: 0 3px 15px rgba(0, 0, 0, 0.6);
+        }
+
+        .carousel-caption a.btn {
+            font-weight: 600;
+            margin-top: 15px;
+        }
+
+      
+        .text-green {
+            color: #3663e0 !important;
+        }
+
+        .hero {
+            background-image: url('../img/باك\ تاني\ للاسئلة.png');
+            /* ضع الخلفية هنا */
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 100px 0;
+        }
+
+        .hero h1 {
+            font-weight: bold;
+            font-size: 48px;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.4);
+        }
+
+        .card {
+            border: none;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            transition: transform 0.2s;
+            text-align: center;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card img {
+            width: 100px;
+            margin: 20px auto 10px;
+            display: block;
+        }
+
+        .card-title {
+            background-color: #3663e0;
+            /* الأحمر الموجود في الصورة */
+            color: white;
+            padding: 10px;
+            font-weight: bold;
+            margin: 0;
+            border-radius: 0 0 5px 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+     <!-- ✅ Navbar -->
+     <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+          <a class="navbar-brand d-flex align-items-center" href="index.html">
+            <img src="../img/Logo.png" alt="شعار المدرسة">
+          </a>
+      
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+      
+          <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+            <ul class="navbar-nav">
+              <!-- ✅ الرئيسية -->
+              <li class="nav-item">
+                <a class="nav-link active" href="index.html">الرئيسية</a>
+              </li>
+      
+              <!-- ✅ Dropdown 1: أسئلة التؤوريا -->
+              <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle text-green" href="#" id="theoryDropdown" role="button"
+                  data-bs-toggle="dropdown" aria-expanded="false">
+                  أسئلة التؤوريا
+                </a>
+                <ul class="dropdown-menu" aria-labelledby="theoryDropdown">
+                  <li><a class="dropdown-item" href="https://hanandriving.com/">الامتحان النظري</a></li>
+                  <li><a class="dropdown-item" href="https://hanandriving.com/">الامتحان العملي</a></li>
+                  <li><a class="dropdown-item" href="https://hanandriving.com/">الامتحان العملي خصوصي</a></li>
+                  <li><a class="dropdown-item" href="https://hanandriving.com/">أسئلة تؤوريا الشحن الخفيف</a></li>
+                  <li><a class="dropdown-item" href="https://hanandriving.com/">أسئلة تؤوريا الشحن الثقيل</a></li>
+                  <li><a class="dropdown-item" href="https://hanandriving.com/">أسئلة الشحن المفتوح</a></li>
+                  <li><a class="dropdown-item" href="general_accept.html">أسئلة تؤوريا ماتورات</a></li>
+                  <li><a class="dropdown-item" href="general.html">أسئلة تؤوريا باصات</a></li>
+                </ul>
+              </li>
+      
+              <!-- ✅ Dropdown 2: قوانين السير -->
+              <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" href="#" id="lawsDropdown" role="button" data-bs-toggle="dropdown"
+                  aria-expanded="false">
+                  قوانين السير
+                </a>
+                <ul class="dropdown-menu" aria-labelledby="lawsDropdown">
+                  <li><a class="dropdown-item" href="#">المرافق</a></li>
+                  <li><a class="dropdown-item" href="#">اختيارات أخرى</a></li>
+                </ul>
+              </li>
+      
+              <!-- ✅ Dropdown 3: أماكن معتمدة -->
+              <li class="nav-item">
+                <a class="nav-link" href="approvedPlaces.html">أماكن معتمدة
+                </a>
+              </li>
+      
+              <!-- ✅ باقي العناصر -->
+              <li class="nav-item">
+                <a class="nav-link" href="#">فعاليات عائلة حنان</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="">مشاريع صغيرة</a>
+            </li>
+              <li class="nav-item">
+                <a class="nav-link" href="contact.html">الاتصال بنا</a>
+              </li>
+      
+              <li class="nav-item">
+                <a class="nav-link" href="login.html" style="border: 2px solid #3663e0; border-radius: 5px;">
+                  تسجيل الدخول
+                </a>
+                <li class="nav-item mx-3" >
+                    <a class="nav-link" href="registration.html" style="border: 2px solid #3663e0; border-radius: 5px;">
+                                              إنشاء حساب  </a>
+                </li>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+      
+
+
+
+    <!-- قسم العنوان -->
+    <section class="hero">
+        <h1>أسئلة التؤوريا</h1>
+    </section>
+
+    <!-- بطاقات الأسئلة -->
+    <div class="container my-5 ">
+        <div class="row g-4 justify-content-center">
+
+            <div class="col-md-4 col-sm-6">
+                <div class="card">
+                    <!-- <img src="truck.png" alt="امتحان نظري"> -->
+                    <a class="nav-link" href="https://hanandriving.com/">
+                        <div class="card-title text-white">امتحان نظري</div>
+                    </a>
+
+                </div>
+            </div>
+            <div class="col-md-4 col-sm-6">
+                <div class="card">
+                    <a class="nav-link" href="https://hanandriving.com/">
+                        <div class="card-title text-white">امتحان عملي</div>
+                        </a>
+                        </div>
+                </div>
+                <div class="col-md-4 col-sm-6">
+                    <div class="card">
+                        <a class="nav-link" href="https://hanandriving.com/">
+                            <div class="card-title text-white">أسئلة تؤوريا عملي خصوصي</div>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="col-md-4 col-sm-6">
+                    <div class="card">
+                        <a class="nav-link" href="https://hanandriving.com/">
+                            <div class="card-title text-white">أسئلة تؤوريا الشحن الخفيف</div>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="col-md-4 col-sm-6">
+                    <div class="card">
+                        <a class="nav-link" href="https://hanandriving.com/">
+                            <div class="card-title text-white">أسئلة تؤوريا الشحن الثقيل</div>
+                        </a>
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-6">
+                    <div class="card">
+                        <a class="nav-link" href="https://hanandriving.com/">
+                            <div class="card-title text-white">أسئلة تؤوريا الشحن المفتوح</div>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="col-md-4 col-sm-6">
+                    <div class="card">
+                        <a class="nav-link" href="https://hanandriving.com/">
+                            <div class="card-title text-white">أسئلة تؤوريا مانورات</div>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div class="col-md-4 col-sm-6">
+                    <div class="card">
+                        <a class="nav-link" href="https://hanandriving.com/">
+                            <div class="card-title text-white">أسئلة تؤوريا الباصات</div>
+                        </a>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bootstrap JS -->
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+
+
+        <!-- ✅ Footer -->
+        <footer class="text-center">
+            <div class="container">
+                <p>© 2025 مدرسة حنان لتعليم السواقة. جميع الحقوق محفوظة.</p>
+                <p>
+                    <a href="#">سياسة الخصوصية</a> |
+                    <a href="#">الشروط والأحكام</a>
+                </p>
+            </div>
+        </footer>
+
+        <!-- Bootstrap JS -->
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+        <!-- AOS JS -->
+        <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+        <script>
+            AOS.init({
+                duration: 1000,
+                once: true,
+                easing: 'ease-in-out'
+            });
+        </script>
+        <!-- ✅ مكتبات إضافية -->
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+        <link href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" rel="stylesheet">
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+        <!-- <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script> -->
+
+        <script>
+            // إعادة تشغيل الأنيميشن عند الانتقال
+            const carousel = document.getElementById('heroCarousel');
+            carousel.addEventListener('slide.bs.carousel', function (event) {
+                const captions = event.relatedTarget.querySelectorAll('.carousel-caption');
+                captions.forEach(el => {
+                    el.classList.remove('animate__animated', 'animate__fadeInRight');
+                    void el.offsetWidth; // إعادة التشغيل
+                    el.classList.add('animate__animated', 'animate__fadeInRight');
+                });
+            });
+        </script>
+</body>
+
+</html>

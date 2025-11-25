@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مدرسة حنان لتعليم السواقة</title>
+
+  <!-- ✅ Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- ✅ أيقونات Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+  <!-- ✅ خط عربي -->
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <!-- ✅ AOS Animation CSS -->
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+  <link rel="icon" type="image/png" href="../img/Logo.png">
+
+  <style>
+    body {
+      background-color: #f4f4f4;
+      font-family: "Tajawal", sans-serif;
+    }
+
+    /* === Navbar === */
+    .navbar {
+      background-color: #fff;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+    }
+
+    .navbar-brand img {
+      height: 60px;
+    }
+
+    .nav-link {
+      color: #333 !important;
+      font-weight: 500;
+    }
+
+    .nav-link:hover {
+      color: #3663e0 !important;
+    }
+
+    /* === العنوان الرئيسي === */
+    h1 {
+      font-weight: 700;
+      color: #444;
+    }
+
+    .text-green {
+      color: #3663e0;
+    }
+
+    /* ==== بطاقات الانقلاب ==== */
+    .flip-card {
+      background-color: transparent;
+      width: 100%;
+      height: 280px;
+      perspective: 1000px;
+    }
+
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      text-align: center;
+      transition: transform 0.9s cubic-bezier(0.4, 0.2, 0.2, 1);
+      transform-style: preserve-3d;
+      border-radius: 15px;
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    /* التأثير عند التمرير */
+    .flip-card:hover .flip-card-inner {
+      transform: rotateY(180deg) scale(1.05);
+      box-shadow: 0 12px 25px rgba(0, 0, 0, 0.2);
+    }
+
+    .flip-card-front,
+    .flip-card-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      border-radius: 15px;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      padding: 1.5rem;
+    }
+
+    /* 5fb548 */
+    .flip-card-front i {
+      font-size: 3rem;
+      color: #3663e0;
+      margin-bottom: 1rem;
+      transition: transform 0.3s;
+    }
+
+    .flip-card:hover .flip-card-front i {
+      transform: scale(1.2);
+    }
+
+    .flip-card-back {
+      transform: rotateY(180deg);
+      background-color: #1877f2;
+      color: #fff;
+    }
+
+    .flip-card-back p {
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    /* === Footer === */
+    footer {
+      background-color: #ccc;
+      color: #222;
+      padding: 2rem 0;
+    }
+
+    footer a {
+      color: #3663e0;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+  <style>
+    body {
+      background-color: #f8f9fa;
+      font-family: "Tajawal", sans-serif;
+    }
+
+    .card {
+      transition: all 0.3s ease-in-out;
+      border: none;
+      border-radius: 1rem;
+      overflow: hidden;
+    }
+
+    .card img {
+      transition: transform 0.4s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover img {
+      transform: scale(1.07);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    .text-green {
+      color: #198754;
+      /* لون Bootstrap success */
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ✅ Navbar -->
+  <nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center" href="index.html">
+        <img src="../img/Logo.png" alt="شعار المدرسة">
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+        <ul class="navbar-nav">
+          <li class="nav-item">
+            <a class="nav-link active" href="index.html">الرئيسية</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="theoryTestQuestions.html">أسئلة التؤوريا</a>
+          </li>
+
+          <!-- ✅ Dropdown 1 -->
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="lawsDropdown" role="button" data-bs-toggle="dropdown"
+              aria-expanded="false">
+              قوانين السير
+            </a>
+            <ul class="dropdown-menu" aria-labelledby="lawsDropdown">
+              <li><a class="dropdown-item" href="#">المرافق</a></li>
+              <li><a class="dropdown-item" href="#">اختيارات أخرى</a></li>
+            </ul>
+          </li>
+
+          <!-- ✅ Dropdown 2 -->
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="placesDropdown" role="button" data-bs-toggle="dropdown"
+              aria-expanded="false">
+              أماكن معتمدة
+            </a>
+            <ul class="dropdown-menu" aria-labelledby="placesDropdown">
+              <li><a class="dropdown-item" href="#">مخمن معتمد</a></li>
+              <li><a class="dropdown-item" href="#">شركة تأمين سيارات معتمدة</a></li>
+              <li><a class="dropdown-item" href="#">تاجر سيارات (بيع)</a></li>
+              <li><a class="dropdown-item" href="#">مكتب مخالفات معتمد</a></li>
+              <li class="dropdown-item" href="#">محامي تأمين معتمد</a></li>
+              <li><a class="dropdown-item" href="#">محامي سير</a></li>
+            </ul>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="#">فعاليات عائلة حنان</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="">مشاريع صغيرة</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="contact.html">الاتصال بنا</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="login.html" style="border: 2px solid #3663e0; border-radius: 5px;">
+              تسجيل الدخول
+            </a>
+          </li>
+          <li class="nav-item mx-3" >
+            <a class="nav-link" href="registration.html" style="border: 2px solid #3663e0; border-radius: 5px;">
+                                      إنشاء حساب  </a>
+        </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ✅ المحتوى -->
+  <main class="container py-5" data-aos="fade-up">
+    <!--   
+    <div class="row g-4">
+
+      <div class="col-md-4">
+        <div class="p-4 bg-white rounded-4 shadow-sm h-100" >
+          <h5 class="fw-bold mb-3 text-green"><i class="bi bi-telephone"></i> معلومات الاتصال</h5>
+          <p><strong>هاتف المدرسة:</strong> <span class="fw-bold text-green">092324035</span></p>
+          <p><strong>أرقام الإدارة:</strong></p>
+          <ul class="list-unstyled small text-muted ps-3">
+            <li>عبد الكريم سعيد (أبو كرم): 0569838595 / 0599838595</li>
+            <li>كرم سعيد: 0597944721</li>
+            <li>عكرمة سعيد: 0569282939</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="p-4 bg-white rounded-4 shadow-sm text-center h-100">
+          <h5 class="fw-bold mb-3 text-green"><i class="bi bi-whatsapp"></i> تحدث معنا عبر واتساب</h5>
+          <a class="btn btn-success px-4 py-2 mb-4 rounded-pill" href="https://wa.me/970569838595" target="_blank"
+            rel="noopener">
+            💬 تواصل الآن
+          </a>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="p-4 bg-white rounded-4 shadow-sm h-100">
+          <h5 class="fw-bold mb-3 text-green"><i class="bi bi-envelope"></i> الإيميلات</h5>
+          <div class="d-flex flex-column gap-2">
+            <a href="mailto:info@al-iman-school.com" class="text-decoration-none text-dark">
+              info@al-iman-school.com
+            </a>
+            <a href="mailto:admissions@al-iman-school.com" class="text-decoration-none text-dark">
+              admissions@al-iman-school.com
+            </a>
+            <a href="mailto:admin@al-iman-school.com" class="text-decoration-none text-dark">
+              admin@al-iman-school.com
+            </a>
+          </div>
+          <p class="text-muted small mt-3">
+            أو املأ نموذج الاتصال على الموقع وسنرد عليك خلال 24 ساعة.
+          </p>
+        </div>
+      </div>
+
+    </div> -->
+    <div class="container my-5">
+      <div class="row g-4">
+
+        <!-- الكارد 1 -->
+        <div class="col-md-4">
+          <div class="card h-100 shadow-sm">
+            <a href="https://www.facebook.com/" target="_blank">
+              <img src="../img/المحامي.jpeg" class="card-img-top" alt="مخمن معتمد">
+            </a>
+            <div class="card-body text-center">
+              <h5 class="card-title fw-bold text-green">مخمن معتمد</h5>
+              <p class="mb-1"><i class="bi bi-telephone text-green"></i> 0599000000</p>
+              <p class="mb-1"><i class="bi bi-geo-alt text-green"></i> نابلس - شارع الجامعة</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- الكارد 2 -->
+        <div class="col-md-4">
+          <div class="card h-100 shadow-sm">
+            <a href="https://www.facebook.com/" target="_blank">
+              <img src="../img/المحامي.jpeg" class="card-img-top" alt="شركة تأمين سيارات معتمدة">
+            </a>
+            <div class="card-body text-center">
+              <h5 class="card-title fw-bold text-green">شركة تأمين سيارات معتمدة</h5>
+              <p class="mb-1"><i class="bi bi-telephone text-green"></i> 0599111111</p>
+              <p class="mb-1"><i class="bi bi-geo-alt text-green"></i> رام الله - شارع القدس</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- الكارد 3 -->
+        <div class="col-md-4">
+          <div class="card h-100 shadow-sm">
+            <a href="https://www.facebook.com/" target="_blank">
+              <img src="../img/المحامي.jpeg" class="card-img-top" alt="تاجر سيارات (بيع)">
+            </a>
+            <div class="card-body text-center">
+              <h5 class="card-title fw-bold text-green">تاجر سيارات (بيع)</h5>
+              <p class="mb-1"><i class="bi bi-telephone text-green"></i> 0599222222</p>
+              <p class="mb-1"><i class="bi bi-geo-alt text-green"></i> طولكرم - الحي الصناعي</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- الكارد 4 -->
+        <div class="col-md-4">
+          <div class="card h-100 shadow-sm">
+            <a href="https://www.facebook.com/" target="_blank">
+              <img src="../img/المحامي.jpeg" class="card-img-top" alt="مكتب مخالفات معتمد">
+            </a>
+            <div class="card-body text-center">
+              <h5 class="card-title fw-bold text-green">مكتب مخالفات معتمد</h5>
+              <p class="mb-1"><i class="bi bi-telephone text-green"></i> 0599333333</p>
+              <p class="mb-1"><i class="bi bi-geo-alt text-green"></i> جنين - وسط البلد</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- الكارد 5 -->
+        <div class="col-md-4">
+          <div class="card h-100 shadow-sm">
+            <a href="https://www.facebook.com/" target="_blank">
+              <img src="../img/المحامي.jpeg" class="card-img-top" alt="محامي تأمين معتمد">
+            </a>
+            <div class="card-body text-center">
+              <h5 class="card-title fw-bold text-green">محامي تأمين معتمد</h5>
+              <p class="mb-1"><i class="bi bi-telephone text-green"></i> 0599444444</p>
+              <p class="mb-1"><i class="bi bi-geo-alt text-green"></i> الخليل - شارع الجامعة</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- الكارد 6 -->
+        <div class="col-md-4">
+          <div class="card h-100 shadow-sm">
+            <a href="https://www.facebook.com/" target="_blank">
+              <img src="../img/المحامي.jpeg" class="card-img-top" alt="محامي سير">
+            </a>
+            <div class="card-body text-center">
+              <h5 class="card-title fw-bold text-green">محامي سير</h5>
+              <p class="mb-1"><i class="bi bi-telephone text-green"></i> 0599555555</p>
+              <p class="mb-1"><i class="bi bi-geo-alt text-green"></i> بيت لحم - شارع المدارس</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ✅ Footer -->
+  <footer class="text-center">
+    © جميع الحقوق محفوظة — مدرسة حنان لتعليم السياقة
+  </footer>
+
+  <!-- ✅ سكريبتات Bootstrap & AOS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script>
+    AOS.init({
+      duration: 1000,
+      once: true,
+      easing: 'ease-in-out'
+    });
+  </script>
+
+</body>
+
+</html>
